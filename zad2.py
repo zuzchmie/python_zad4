@@ -3,12 +3,9 @@ def make_ruler(n):
         raise ValueError("Argument n musi być dodatnią liczbą całkowitą.")
 
     top = "|...." * n + "|"
-    numbers = ""
-    for y in range(n + 1):
-        my_numbers = str(y)
-        spaces = 5 - len(my_numbers)
-        numbers += my_numbers + " " * spaces
-
+    numbers = "0"
+    for y in range(1, n + 1):
+        numbers += str(y).rjust(5)
     return top + "\n" + numbers
 
 def make_grid(rows, cols):
@@ -27,5 +24,5 @@ def make_grid(rows, cols):
 
     return grid
 
-print(make_ruler(12))
+print(make_ruler(15))
 print(make_grid(3, 4))
